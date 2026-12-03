@@ -4,17 +4,21 @@ version = "0.1.0"
 description = "NewsCast API: turns news articles into listenable audio."
 requires-python = ">=3.12"
 dependencies = [
+    "edge-tts>=7.4.2",
     "fastapi>=0.165.0",
+    "httpx>=0.29.0",
     "pydantic-settings>=2.16.4",
+    "readability-lxml>=0.9",
+    "trafilatura>=2.4.0",
     "uvicorn[standard]>=0.55.0",
 ]
 
 [dependency-groups]
 dev = [
     "black>=26.10.1",
-    "httpx>=0.29.0",
     "httpx2>=2.17.0",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
 ]
 
@@ -35,3 +39,6 @@ target-version = ["py312"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore:SOCKS support:urllib3.exceptions.DependencyWarning"]
