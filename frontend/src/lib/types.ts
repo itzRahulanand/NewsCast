@@ -10,6 +10,30 @@ export interface ArticleMeta {
   language: string | null
 }
 
+export type ListenMode = 'full' | 'summary'
+
+export interface ListenOptions {
+  voice?: string
+  mode: ListenMode
+}
+
+export interface Voice {
+  id: string
+  name: string
+  gender: string
+  language: string
+  locale: string
+}
+
+export interface Features {
+  quick_listen: boolean
+  accounts: boolean
+}
+
+export interface ArticlePreview extends ArticleMeta {
+  minutes: number
+}
+
 export interface ChunkInfo {
   index: number
   total: number
@@ -22,6 +46,7 @@ export interface ChunkInfo {
 export interface ArticleEvent {
   id: string
   voice: string
+  mode: ListenMode
   article: ArticleMeta
   sentences: string[]
   paragraph_starts: number[]
@@ -36,6 +61,7 @@ export interface DoneEvent {
 export interface Conversion {
   id: string
   voice: string
+  mode: ListenMode
   article: ArticleMeta
   sentences: string[]
   paragraph_starts: number[]

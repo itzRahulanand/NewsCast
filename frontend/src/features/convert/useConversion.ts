@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { ApiError, streamConversion } from '../../lib/api'
-import type { ArticleMeta } from '../../lib/types'
+import type { ArticleMeta, ListenMode, ListenOptions } from '../../lib/types'
 import { usePlayer } from '../player/context'
 
 interface Finished {
   id: string
   url: string
   voice: string
+  mode: ListenMode
   article: ArticleMeta
   duration: number
 }
@@ -23,13 +24,13 @@ export function useConversion(onFinished: (result: Finished) => void) {
   useEffect(() => () => controller.current?.abort(), [])
 
   return useCallback(
-    async (url: string, voice?: string) => {
+    async (url: string, options: ListenOptions) => {
       controller.current?.abort()
       const current = new AbortController()
       controller.current = current
       player.begin(url)
       try {
-        for await (const { event, data } of streamConversion(url, voice, current.signal)) {
+        for await (const { event, data } of streamConversion(url, options, current.signal)) {
           if (event === 'article') player.receiveArticle(data)
           else if (event === 'chunk') player.receiveChunk(data)
           else if (event === 'error') player.fail(data)
@@ -41,6 +42,7 @@ export function useConversion(onFinished: (result: Finished) => void) {
                 id: loaded.id,
                 url,
                 voice: loaded.voice,
+                mode: loaded.mode,
                 article: loaded.article,
                 duration: data.duration,
               })

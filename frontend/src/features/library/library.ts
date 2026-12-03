@@ -1,10 +1,12 @@
-import type { ArticleMeta } from '../../lib/types'
+import type { ArticleMeta, ListenMode } from '../../lib/types'
 
 /** A finished conversion remembered on this device (accounts sync this later). */
 export interface LibraryItem {
   id: string
   url: string
   voice: string
+  /** Missing on items saved before Quick listen existed. */
+  mode?: ListenMode
   title: string
   source: string
   imageUrl: string | null
@@ -26,12 +28,20 @@ export function loadLibrary(): LibraryItem[] {
 
 export function saveToLibrary(
   items: LibraryItem[],
-  entry: { id: string; url: string; voice: string; article: ArticleMeta; duration: number },
+  entry: {
+    id: string
+    url: string
+    voice: string
+    mode: ListenMode
+    article: ArticleMeta
+    duration: number
+  },
 ): LibraryItem[] {
   const item: LibraryItem = {
     id: entry.id,
     url: entry.url,
     voice: entry.voice,
+    mode: entry.mode,
     title: entry.article.title,
     source: entry.article.source,
     imageUrl: entry.article.image_url,

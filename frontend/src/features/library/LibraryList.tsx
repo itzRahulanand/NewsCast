@@ -46,6 +46,7 @@ export function LibraryList({ items, activeId, onPlay, onRemove }: Props) {
                   <span className={styles.meta}>
                     <span>{item.source}</span>
                     <span>{formatListenTime(item.duration)}</span>
+                    {item.mode === 'summary' && <span>Quick listen</span>}
                   </span>
                 </span>
                 <Play aria-hidden size={18} strokeWidth={1.75} className={styles.playHint} />

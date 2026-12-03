@@ -1,28 +1,39 @@
 import { useId, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import styles from './UrlForm.module.css'
 import { validateArticleUrl } from './validateUrl'
 
 interface Props {
   onSubmit: (url: string) => void
+  /** Save the link to the queue instead of playing it now. */
+  onQueue?: (url: string) => void
   busy?: boolean
+  children?: ReactNode
 }
 
-export function UrlForm({ onSubmit, busy = false }: Props) {
+export function UrlForm({ onSubmit, onQueue, busy = false, children }: Props) {
   const [value, setValue] = useState('')
   const [error, setError] = useState<string | null>(null)
   const inputId = useId()
   const errorId = useId()
 
+  const validated = () => {
+    const result = validateArticleUrl(value)
+    setError('error' in result ? result.error : null)
+    return 'url' in result ? result.url : null
+  }
+
   const submit = (event: FormEvent) => {
     event.preventDefault()
-    const result = validateArticleUrl(value)
-    if ('error' in result) {
-      setError(result.error)
-      return
-    }
-    setError(null)
-    onSubmit(result.url)
+    const url = validated()
+    if (url) onSubmit(url)
+  }
+
+  const queue = () => {
+    const url = validated()
+    if (!url || !onQueue) return
+    onQueue(url)
+    setValue('')
   }
 
   return (
@@ -51,12 +62,18 @@ export function UrlForm({ onSubmit, busy = false }: Props) {
         <button type="submit" className={styles.submit} disabled={busy}>
           {busy ? 'Preparing…' : 'Listen'}
         </button>
+        {onQueue && (
+          <button type="button" className={styles.secondary} onClick={queue}>
+            Listen later
+          </button>
+        )}
       </div>
       {error && (
         <p id={errorId} className={styles.error}>
           {error}
         </p>
       )}
+      {children}
     </form>
   )
 }

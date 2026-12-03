@@ -5,6 +5,7 @@ export const SENTENCES = ['First sentence here.', 'Second one.', 'Third one is l
 export const ARTICLE_EVENT: ArticleEvent = {
   id: 'a'.repeat(32),
   voice: 'en-IN-NeerjaNeural',
+  mode: 'full',
   article: {
     url: 'https://news.example.com/story',
     title: 'Harbour town opens tidal power plant',

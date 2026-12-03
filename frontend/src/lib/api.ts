@@ -1,5 +1,12 @@
 import { readEventStream } from './sse'
-import type { Conversion, ConversionEvent } from './types'
+import type {
+  ArticlePreview,
+  Conversion,
+  ConversionEvent,
+  Features,
+  ListenOptions,
+  Voice,
+} from './types'
 
 const BASE = import.meta.env.VITE_API_BASE_URL ?? ''
 
@@ -47,16 +54,33 @@ export async function getConversion(id: string): Promise<Conversion> {
   return (await request(`/api/v1/conversions/${id}`)).json()
 }
 
+export async function getVoices(): Promise<{ default: string; voices: Voice[] }> {
+  return (await request('/api/v1/voices')).json()
+}
+
+export async function getFeatures(): Promise<Features> {
+  return (await request('/api/v1/features')).json()
+}
+
+export async function previewArticle(url: string): Promise<ArticlePreview> {
+  const response = await request('/api/v1/previews', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url }),
+  })
+  return response.json()
+}
+
 /** Start a conversion and yield its events as they stream in. */
 export async function* streamConversion(
   url: string,
-  voice: string | undefined,
+  options: ListenOptions,
   signal: AbortSignal,
 ): AsyncGenerator<ConversionEvent> {
   const response = await request('/api/v1/conversions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(voice ? { url, voice } : { url }),
+    body: JSON.stringify({ url, ...options }),
     signal,
   })
   if (!response.body) throw OFFLINE

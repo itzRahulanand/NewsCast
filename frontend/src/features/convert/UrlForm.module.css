@@ -5,11 +5,12 @@
 
 .row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
 .input {
-  flex: 1;
+  flex: 1 1 16rem;
   min-width: 0;
   height: 52px;
   padding: 0 var(--space-4);
@@ -48,6 +49,21 @@
   color: var(--color-bg);
   font-weight: 600;
   transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.secondary {
+  flex: none;
+  height: 52px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: transparent;
+  font-weight: 600;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.secondary:hover {
+  border-color: var(--color-text-muted);
 }
 
 .submit:disabled {

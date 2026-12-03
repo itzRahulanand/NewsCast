@@ -1,4 +1,11 @@
-import type { ArticleEvent, ArticleMeta, ChunkInfo, Conversion, DoneEvent } from '../../lib/types'
+import type {
+  ArticleEvent,
+  ArticleMeta,
+  ChunkInfo,
+  Conversion,
+  DoneEvent,
+  ListenMode,
+} from '../../lib/types'
 import { chunkIndexAt, chunkStarts, readyDuration } from './timeline'
 
 export interface PlayerError {
@@ -9,6 +16,7 @@ export interface PlayerError {
 export interface LoadedArticle {
   id: string
   voice: string
+  mode: ListenMode
   url: string
   article: ArticleMeta | null
   sentences: string[]
@@ -44,6 +52,7 @@ export const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2] as const
  * on chunk hand-offs.
  */
 export class ChunkedPlayer {
+  private onArticleEnd: (() => void) | null = null
   private state: PlayerState
   private listeners = new Set<() => void>()
   private source: Source | null = null
@@ -94,6 +103,7 @@ export class ChunkedPlayer {
       current: {
         id: '',
         voice: '',
+        mode: 'full',
         url,
         article: null,
         sentences: [],
@@ -114,6 +124,7 @@ export class ChunkedPlayer {
         ...current,
         id: event.id,
         voice: event.voice,
+        mode: event.mode,
         article: event.article,
         sentences: event.sentences,
         paragraphStarts: event.paragraph_starts,
@@ -161,6 +172,11 @@ export class ChunkedPlayer {
     })
   }
 
+  /** Run `handler` when an article plays through to its end, e.g. to start the next one. */
+  setArticleEndHandler(handler: (() => void) | null) {
+    this.onArticleEnd = handler
+  }
+
   dismissError() {
     this.set({ error: null, status: this.state.current ? 'ready' : 'idle' })
   }
@@ -177,6 +193,7 @@ export class ChunkedPlayer {
       current: {
         id: conversion.id,
         voice: conversion.voice,
+        mode: conversion.mode,
         url,
         article: conversion.article,
         sentences: conversion.sentences,
@@ -314,6 +331,7 @@ export class ChunkedPlayer {
     if (!current || !this.source) return
     if (this.source.kind === 'full') {
       this.set({ playing: false, position: current.duration ?? this.state.position })
+      this.onArticleEnd?.()
       return
     }
     const next = this.source.index + 1
@@ -327,6 +345,7 @@ export class ChunkedPlayer {
       this.set({ buffering: true, position: boundary })
     } else {
       this.set({ playing: false, position: boundary })
+      if (this.state.status === 'ready') this.onArticleEnd?.()
     }
   }
 
