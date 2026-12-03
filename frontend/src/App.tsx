@@ -1,15 +1,20 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import styles from './App.module.css'
 import { ErrorNotice } from './components/ErrorNotice'
 import { ThemeToggle } from './components/ThemeToggle'
 import { CurrentArticle } from './features/convert/CurrentArticle'
+import { ListenOptions } from './features/convert/ListenOptions'
 import { UrlForm } from './features/convert/UrlForm'
 import { useConversion } from './features/convert/useConversion'
+import { useListenOptions } from './features/convert/useListenOptions'
 import { loadLibrary, removeFromLibrary, saveToLibrary } from './features/library/library'
 import type { LibraryItem } from './features/library/library'
 import { LibraryList } from './features/library/LibraryList'
 import { MiniPlayer } from './features/player/MiniPlayer'
 import { NowPlaying } from './features/player/NowPlaying'
+import type { QueueItem } from './features/queue/queue'
+import { QueueList } from './features/queue/QueueList'
+import { useQueue } from './features/queue/useQueue'
 import { usePlayer, usePlayerShortcuts, usePlayerState } from './features/player/context'
 import { ApiError, getConversion } from './lib/api'
 
@@ -18,11 +23,28 @@ export default function App() {
   const { status, error, current } = usePlayerState()
   const [library, setLibrary] = useState(loadLibrary)
   const [playerOpen, setPlayerOpen] = useState(false)
+  const listen = useListenOptions()
+  const queue = useQueue()
   usePlayerShortcuts()
 
   const convert = useConversion(
     useCallback((result) => setLibrary((items) => saveToLibrary(items, result)), []),
   )
+
+  const { remove: removeFromQueue } = queue
+  const playFromQueue = useCallback(
+    (item: QueueItem) => {
+      removeFromQueue(item.id)
+      void convert(item.url, item.options)
+    },
+    [convert, removeFromQueue],
+  )
+
+  const nextUp = queue.items[0]
+  useEffect(() => {
+    player.setArticleEndHandler(nextUp ? () => playFromQueue(nextUp) : null)
+    return () => player.setArticleEndHandler(null)
+  }, [player, nextUp, playFromQueue])
 
   const replay = async (item: LibraryItem) => {
     try {
@@ -30,7 +52,8 @@ export default function App() {
       player.play()
     } catch (err) {
       // The cached audio may have expired; converting again rebuilds it.
-      if (err instanceof ApiError && err.code === 'not_found') void convert(item.url, item.voice)
+      if (err instanceof ApiError && err.code === 'not_found')
+        void convert(item.url, { voice: item.voice, mode: item.mode ?? 'full' })
       else player.fail({ code: 'replay_failed', message: (err as Error).message })
     }
   }
@@ -53,12 +76,32 @@ export default function App() {
             NewsCast pulls the story out of the page, leaves the ads and menus behind, and reads it
             to you in a natural voice.
           </p>
-          <UrlForm onSubmit={(url) => void convert(url)} busy={busy} />
+          <UrlForm
+            onSubmit={(url) => void convert(url, listen.options)}
+            onQueue={(url) => queue.add(url, listen.options)}
+            busy={busy}
+          >
+            <ListenOptions
+              voices={listen.voices}
+              voice={listen.voice}
+              onVoiceChange={listen.setVoice}
+              quickListenAvailable={listen.quickListenAvailable}
+              mode={listen.mode}
+              onModeChange={listen.setMode}
+            />
+          </UrlForm>
         </section>
 
         {error && <ErrorNotice message={error.message} onDismiss={() => player.dismissError()} />}
 
         <CurrentArticle onOpenPlayer={() => setPlayerOpen(true)} />
+
+        <QueueList
+          items={queue.items}
+          onPlay={playFromQueue}
+          onRemove={(item) => queue.remove(item.id)}
+          onMove={queue.move}
+        />
 
         <LibraryList
           items={library}

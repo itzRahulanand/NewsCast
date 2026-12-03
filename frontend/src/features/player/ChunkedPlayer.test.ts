@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ARTICLE_EVENT, CHUNKS, FakeAudio } from '../../test/fixtures'
 import { ChunkedPlayer } from './ChunkedPlayer'
 
@@ -94,5 +94,19 @@ describe('ChunkedPlayer', () => {
     player.setRate(1.5)
     player.receiveChunk(CHUNKS[0])
     expect(audio.playbackRate).toBe(1.5)
+  })
+
+  it('reports the end of the article so the next one can start', () => {
+    const ended = vi.fn()
+    player.setArticleEndHandler(ended)
+    player.receiveChunk(CHUNKS[0])
+    audio.emit('ended')
+    expect(ended).not.toHaveBeenCalled()
+    player.receiveChunk(CHUNKS[1])
+    player.finish({ download_url: FULL, duration: 20 })
+    audio.emit('ended')
+    expect(audio.src).toBe(FULL)
+    audio.emit('ended')
+    expect(ended).toHaveBeenCalledOnce()
   })
 })
