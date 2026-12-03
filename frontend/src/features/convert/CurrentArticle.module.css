@@ -1,13 +1,15 @@
 .card {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-text);
   display: grid;
-  grid-template-columns: 112px 1fr;
+  grid-template-columns: 160px 1fr;
   gap: var(--space-4);
   align-items: start;
 }
 
 .image {
-  width: 112px;
-  aspect-ratio: 1;
+  width: 160px;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   object-fit: cover;
   background: var(--color-skeleton);
@@ -24,14 +26,15 @@
 }
 
 .source {
+  font-family: var(--font-serif);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-style: italic;
 }
 
 .title {
   font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  font-weight: 500;
+  font-size: var(--text-2xl);
+  font-weight: 700;
   line-height: var(--leading-tight);
 }
 
@@ -121,11 +124,11 @@
 
 @media (max-width: 30rem) {
   .card {
-    grid-template-columns: 72px 1fr;
+    grid-template-columns: 1fr;
     gap: var(--space-3);
   }
 
   .image {
-    width: 72px;
+    width: 100%;
   }
 }

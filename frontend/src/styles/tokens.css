@@ -2,6 +2,7 @@
 :root {
   /* Type */
   --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-nameplate: 'UnifrakturMaguntia', var(--font-serif);
   --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
   --text-xs: 0.75rem; /* 12 */
   --text-sm: 0.875rem; /* 14 */
@@ -25,7 +26,7 @@
   --space-16: 4rem;
 
   /* Shape & motion */
-  --radius: 6px;
+  --radius: 2px;
   --radius-round: 999px;
   --tap: 44px;
   --duration-fast: 150ms;
@@ -34,10 +35,11 @@
 
   /* Layout */
   --content-width: 44rem;
+  --page-width: 72rem;
   --player-height: 72px;
 
   /* Light palette */
-  --color-bg: #f5f3ee;
+  --color-bg: #f2eee4;
   --color-surface: #fbfaf7;
   --color-text: #1b1a17;
   --color-text-muted: #5f5b53;
@@ -48,7 +50,6 @@
   --color-danger: #a3311f;
   --color-skeleton: #e7e3da;
   --color-focus: #1e5b4a;
-  --color-newsprint: rgb(27 26 23 / 0.075);
   color-scheme: light;
 }
 
@@ -64,7 +65,6 @@
   --color-danger: #f08a75;
   --color-skeleton: #2c2c29;
   --color-focus: #7cc4a8;
-  --color-newsprint: rgb(236 233 226 / 0.06);
   color-scheme: dark;
 }
 

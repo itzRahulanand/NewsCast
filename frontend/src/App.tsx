@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import styles from './App.module.css'
 import { ErrorNotice } from './components/ErrorNotice'
-import { NewsprintBackdrop } from './components/NewsprintBackdrop'
+import { HowItWorks } from './components/HowItWorks'
 import { ThemeToggle } from './components/ThemeToggle'
 import { CurrentArticle } from './features/convert/CurrentArticle'
 import { ListenOptions } from './features/convert/ListenOptions'
@@ -70,59 +70,68 @@ export default function App() {
 
   return (
     <div className={styles.app} data-has-player={current?.article ? '' : undefined}>
-      <NewsprintBackdrop />
       <header className={styles.masthead}>
-        <div className={styles.mastheadRow}>
-          <p className={styles.dateline}>{TODAY}</p>
-          <p className={styles.wordmark}>NewsCast</p>
-          <div className={styles.mastheadEnd}>
+        <div className={styles.nameplateRow}>
+          <p className={styles.ear}>{TODAY}</p>
+          <p className={styles.nameplate}>NewsCast</p>
+          <div className={`${styles.ear} ${styles.earEnd}`}>
             <ThemeToggle />
           </div>
         </div>
+        <div className={styles.folio}>
+          <span>The listening edition</span>
+          <span>Read aloud in English, Hindi, Tamil and Malayalam</span>
+        </div>
       </header>
 
-      <main className={styles.main}>
-        <section className={styles.intro} aria-labelledby="intro-heading">
-          <h1 id="intro-heading" className={styles.headline}>
-            Paste a news link. Listen in a minute.
-          </h1>
-          <p className={styles.lede}>
-            NewsCast pulls the story out of the page, leaves the ads and menus behind, and reads it
-            to you in a natural voice.
-          </p>
-          <UrlForm
-            onSubmit={(url) => void convert(url, listen.options)}
-            onQueue={(url) => queue.add(url, listen.options)}
-            busy={busy}
-          >
-            <ListenOptions
-              voices={listen.voices}
-              voice={listen.voice}
-              onVoiceChange={listen.setVoice}
-              quickListenAvailable={listen.quickListenAvailable}
-              mode={listen.mode}
-              onModeChange={listen.setMode}
-            />
-          </UrlForm>
-        </section>
+      <main className={styles.front}>
+        <div className={styles.lead}>
+          <section className={styles.intro} aria-labelledby="intro-heading">
+            <h1 id="intro-heading" className={styles.headline}>
+              Paste a news link. Listen in a minute.
+            </h1>
+            <p className={styles.lede}>
+              NewsCast pulls the story out of the page, leaves the ads and menus behind, and reads
+              it to you in a natural voice.
+            </p>
+            <UrlForm
+              onSubmit={(url) => void convert(url, listen.options)}
+              onQueue={(url) => queue.add(url, listen.options)}
+              busy={busy}
+            >
+              <ListenOptions
+                voices={listen.voices}
+                voice={listen.voice}
+                onVoiceChange={listen.setVoice}
+                quickListenAvailable={listen.quickListenAvailable}
+                mode={listen.mode}
+                onModeChange={listen.setMode}
+              />
+            </UrlForm>
+          </section>
 
-        {error && <ErrorNotice message={error.message} onDismiss={() => player.dismissError()} />}
+          {error && <ErrorNotice message={error.message} onDismiss={() => player.dismissError()} />}
 
-        <CurrentArticle onOpenPlayer={() => setPlayerOpen(true)} />
+          <CurrentArticle onOpenPlayer={() => setPlayerOpen(true)} />
 
-        <QueueList
-          items={queue.items}
-          onPlay={playFromQueue}
-          onRemove={(item) => queue.remove(item.id)}
-          onMove={queue.move}
-        />
+          <HowItWorks />
+        </div>
 
-        <LibraryList
-          items={library}
-          activeId={current?.id || null}
-          onPlay={(item) => void replay(item)}
-          onRemove={(item) => setLibrary((items) => removeFromLibrary(items, item.id))}
-        />
+        <aside className={styles.sidebar} aria-label="Your listening">
+          <QueueList
+            items={queue.items}
+            onPlay={playFromQueue}
+            onRemove={(item) => queue.remove(item.id)}
+            onMove={queue.move}
+          />
+
+          <LibraryList
+            items={library}
+            activeId={current?.id || null}
+            onPlay={(item) => void replay(item)}
+            onRemove={(item) => setLibrary((items) => removeFromLibrary(items, item.id))}
+          />
+        </aside>
       </main>
 
       <MiniPlayer onExpand={() => setPlayerOpen(true)} />

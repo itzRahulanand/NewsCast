@@ -1,5 +1,6 @@
 import '@fontsource-variable/inter'
 import '@fontsource-variable/newsreader'
+import '@fontsource/unifrakturmaguntia/latin-400.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import { StrictMode } from 'react'
