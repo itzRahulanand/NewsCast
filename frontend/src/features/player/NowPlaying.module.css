@@ -40,20 +40,30 @@
 }
 
 .topbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--tap) 1fr auto;
   align-items: center;
   gap: var(--space-2);
-  margin-left: calc(-1 * var(--space-3));
+  padding-bottom: var(--space-1);
+  border-bottom: 4px double var(--color-text);
+}
+
+.nameplate {
+  font-family: var(--font-nameplate);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  text-align: center;
 }
 
 .state {
   color: var(--color-text-muted);
+  font-family: var(--font-serif);
   font-size: var(--text-sm);
+  font-style: italic;
 }
 
 .art {
   width: 100%;
-  max-width: 22rem;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
@@ -65,15 +75,17 @@
 }
 
 .source {
+  font-family: var(--font-serif);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-style: italic;
 }
 
 .title {
   font-family: var(--font-serif);
   font-size: var(--text-2xl);
-  font-weight: 500;
-  line-height: var(--leading-tight);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -81,8 +93,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
+  font-family: var(--font-serif);
   font-size: var(--text-sm);
+  font-style: italic;
+}
+
+/* The player sits in a ruled box, like a boxed panel on a printed page. */
+.deck {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border: 1px solid var(--color-text);
 }
 
 .controls {
@@ -111,17 +135,19 @@ a.iconLink:hover {
   justify-self: start;
   min-height: var(--tap);
   color: var(--color-text-muted);
+  font-family: var(--font-serif);
   font-size: var(--text-sm);
+  font-style: italic;
 }
 
 .reading {
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-text);
 }
 
 @media (min-width: 56rem) {
   .layout {
-    grid-template-columns: 20rem 1fr;
+    grid-template-columns: 22rem 1fr;
     gap: var(--space-12);
     height: 100%;
     padding-top: var(--space-4);
@@ -136,7 +162,7 @@ a.iconLink:hover {
     overflow-y: auto;
     padding: var(--space-16) 0 30vh;
     border-top: 0;
-    border-left: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-text);
     padding-left: var(--space-12);
   }
 }

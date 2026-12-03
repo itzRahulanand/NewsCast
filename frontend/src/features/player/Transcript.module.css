@@ -3,6 +3,15 @@
   font-family: var(--font-serif);
   font-size: var(--text-lg);
   line-height: var(--leading-read);
+  hyphens: auto;
+}
+
+.paragraph:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.08em 0 0;
+  font-size: 3.6em;
+  font-weight: 700;
+  line-height: 0.8;
 }
 
 .paragraph + .paragraph {

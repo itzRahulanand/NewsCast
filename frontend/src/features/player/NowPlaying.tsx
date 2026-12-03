@@ -37,16 +37,11 @@ export function NowPlaying({ open, onClose }: Props) {
         <div className={styles.side}>
           <div className={styles.topbar}>
             <IconButton icon={ChevronDown} label="Close player" onClick={onClose} />
+            <p className={styles.nameplate} aria-hidden>
+              NewsCast
+            </p>
             <p className={styles.state}>{generating ? 'Preparing audio…' : 'Now playing'}</p>
           </div>
-          {article.image_url && (
-            <img
-              className={styles.art}
-              src={article.image_url}
-              alt=""
-              referrerPolicy="no-referrer"
-            />
-          )}
           <div className={styles.meta}>
             <p className={styles.source}>{article.source}</p>
             <h2 className={styles.title}>{article.title}</h2>
@@ -58,26 +53,36 @@ export function NowPlaying({ open, onClose }: Props) {
               </p>
             )}
           </div>
-          <SeekBar current={current} position={position} generating={generating} />
-          <div className={styles.controls}>
-            <SpeedButton />
-            <SkipButtons>
-              <PlayButton size="lg" />
-            </SkipButtons>
-            {current.downloadUrl ? (
-              <a
-                className={styles.iconLink}
-                href={apiUrl(`${current.downloadUrl}?download=1`)}
-                download
-                aria-label="Download MP3"
-                title="Download MP3"
-              >
-                <Download aria-hidden size={20} strokeWidth={1.75} />
-              </a>
-            ) : (
-              <span className={styles.iconLink} aria-hidden />
-            )}
+          <div className={styles.deck}>
+            <SeekBar current={current} position={position} generating={generating} />
+            <div className={styles.controls}>
+              <SpeedButton />
+              <SkipButtons>
+                <PlayButton size="lg" />
+              </SkipButtons>
+              {current.downloadUrl ? (
+                <a
+                  className={styles.iconLink}
+                  href={apiUrl(`${current.downloadUrl}?download=1`)}
+                  download
+                  aria-label="Download MP3"
+                  title="Download MP3"
+                >
+                  <Download aria-hidden size={20} strokeWidth={1.75} />
+                </a>
+              ) : (
+                <span className={styles.iconLink} aria-hidden />
+              )}
+            </div>
           </div>
+          {article.image_url && (
+            <img
+              className={styles.art}
+              src={article.image_url}
+              alt=""
+              referrerPolicy="no-referrer"
+            />
+          )}
           <a className={styles.original} href={article.url} target="_blank" rel="noreferrer">
             Read on {article.source}
             <ExternalLink aria-hidden size={14} strokeWidth={1.75} />

@@ -3,7 +3,7 @@
   inset: auto 0 0;
   z-index: 10;
   background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--color-text);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -57,12 +57,14 @@
 .title {
   font-family: var(--font-serif);
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .source {
   color: var(--color-text-muted);
+  font-family: var(--font-serif);
   font-size: var(--text-sm);
+  font-style: italic;
 }
 
 .controls {
