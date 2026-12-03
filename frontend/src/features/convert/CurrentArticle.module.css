@@ -1,0 +1,131 @@
+.card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.image {
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  object-fit: cover;
+  background: var(--color-skeleton);
+}
+
+.imageEmpty {
+  background: var(--color-accent-tint);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.source {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+}
+
+.titleButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+
+.titleButton:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download:hover {
+  text-decoration: underline;
+}
+
+.skeleton {
+  border-radius: var(--radius);
+  background: var(--color-skeleton);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.lineShort {
+  width: 30%;
+  height: 14px;
+}
+
+.lineTitle {
+  width: 95%;
+  height: 22px;
+  margin-top: var(--space-1);
+}
+
+.lineTitleEnd {
+  width: 60%;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 30rem) {
+  .card {
+    grid-template-columns: 72px 1fr;
+    gap: var(--space-3);
+  }
+
+  .image {
+    width: 72px;
+  }
+}
