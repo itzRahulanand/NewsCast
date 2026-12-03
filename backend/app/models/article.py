@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ArticleMeta(BaseModel):
@@ -13,3 +13,11 @@ class ArticleMeta(BaseModel):
 
 class Article(ArticleMeta):
     text: str
+
+
+class PreviewRequest(BaseModel):
+    url: str = Field(min_length=1, max_length=2048)
+
+
+class ArticlePreview(ArticleMeta):
+    minutes: int

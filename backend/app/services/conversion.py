@@ -17,7 +17,7 @@ from fastapi.sse import format_sse_event
 
 from app.config import get_settings
 from app.errors import AppError
-from app.models.article import ArticleMeta
+from app.models.article import Article, ArticleMeta
 from app.models.conversion import ChunkInfo, Conversion, ConversionRequest
 from app.services import cache, summarizer, tts
 from app.services.chunker import group_into_chunks, paragraph_starts, split_sentences
@@ -29,6 +29,12 @@ from app.services.url_guard import assert_public_url
 from app.services.voices import VOICES
 
 API_PREFIX = "/api/v1"
+
+
+async def fetch_article(url: str, client: httpx.AsyncClient) -> Article:
+    url = await resolve_google_news(await assert_public_url(url), client)
+    page = await fetch_html(url, client)
+    return extract_article(page.html, page.url)
 
 
 @dataclass

@@ -184,3 +184,20 @@ def test_summary_mode_reads_the_summary_and_caches_separately(
     full = convert(client, voice="ta-IN-PallaviNeural")
     assert full[0][1]["mode"] == "full"
     assert full[0][1]["id"] != article["id"]
+
+
+def test_preview_returns_metadata_without_audio(client: TestClient) -> None:
+    response = client.post("/api/v1/previews", json={"url": ARTICLE_URL})
+    assert response.status_code == 200, response.text
+    preview = response.json()
+    assert preview["url"] == ARTICLE_URL
+    assert preview["title"]
+    assert preview["minutes"] >= 1
+    assert "text" not in preview
+
+
+def test_preview_rejects_private_hosts(client: TestClient, fake_dns: dict) -> None:
+    fake_dns["intranet.example"] = ["10.0.0.5"]
+    response = client.post("/api/v1/previews", json={"url": "http://intranet.example/admin"})
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "blocked_host"
