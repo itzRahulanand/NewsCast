@@ -6,8 +6,7 @@
 # Python
 __pycache__/
 *.pyc
-.venv*
-*.nosync
+.venv/
 .pytest_cache/
 .ruff_cache/
 .coverage
