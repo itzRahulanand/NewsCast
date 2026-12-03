@@ -33,6 +33,18 @@ def split_sentences(text: str) -> list[str]:
     return sentences
 
 
+def paragraph_starts(text: str) -> list[int]:
+    """Index of the first sentence of each paragraph, matching split_sentences' numbering."""
+    starts: list[int] = []
+    count = 0
+    for paragraph in text.splitlines():
+        sentences = split_sentences(paragraph)
+        if sentences:
+            starts.append(count)
+            count += len(sentences)
+    return starts
+
+
 def group_into_chunks(sentences: list[str]) -> list[list[int]]:
     """Group sentence indices into chunks, ramping up in size."""
     chunks: list[list[int]] = []

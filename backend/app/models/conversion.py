@@ -32,6 +32,7 @@ class Conversion(BaseModel):
     voice: str
     article: ArticleMeta
     sentences: list[str]
+    paragraph_starts: list[int] = []
     chunks: list[ChunkInfo] = []
     duration: float = 0
     download_url: str

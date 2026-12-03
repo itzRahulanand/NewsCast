@@ -20,7 +20,7 @@ from app.errors import AppError
 from app.models.article import ArticleMeta
 from app.models.conversion import ChunkInfo, Conversion, ConversionRequest
 from app.services import cache, tts
-from app.services.chunker import group_into_chunks, split_sentences
+from app.services.chunker import group_into_chunks, paragraph_starts, split_sentences
 from app.services.extractor import extract_article
 from app.services.fetcher import fetch_html
 from app.services.google_news import resolve_google_news
@@ -63,6 +63,7 @@ async def prepare(
         voice=request.voice,
         article=ArticleMeta.model_validate(article.model_dump(exclude={"text"})),
         sentences=sentences,
+        paragraph_starts=paragraph_starts(article.text),
         download_url=f"{API_PREFIX}/audio/{conversion_id}.mp3",
         created_at=datetime.now(UTC),
     )
@@ -79,6 +80,7 @@ def article_payload(conversion: Conversion, total_chunks: int) -> dict:
         "voice": conversion.voice,
         "article": conversion.article.model_dump(),
         "sentences": conversion.sentences,
+        "paragraph_starts": conversion.paragraph_starts,
         "total_chunks": total_chunks,
     }
 

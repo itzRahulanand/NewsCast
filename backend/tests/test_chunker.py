@@ -1,4 +1,10 @@
-from app.services.chunker import CHUNK_CHARS, RAMP_UP_CHARS, group_into_chunks, split_sentences
+from app.services.chunker import (
+    CHUNK_CHARS,
+    RAMP_UP_CHARS,
+    group_into_chunks,
+    paragraph_starts,
+    split_sentences,
+)
 
 
 def test_splits_on_sentence_endings() -> None:
@@ -43,3 +49,9 @@ def test_chunks_ramp_up_and_cover_every_sentence() -> None:
 def test_oversized_sentence_gets_its_own_chunk() -> None:
     chunks = group_into_chunks(["short.", "x" * 5000, "after."])
     assert chunks == [[0], [1], [2]]
+
+
+def test_paragraph_starts_match_sentence_numbering() -> None:
+    text = "One. Two.\n\nThree.\nFour. Five. Six."
+    assert len(split_sentences(text)) == 6
+    assert paragraph_starts(text) == [0, 2, 3]
