@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "NewsCast API: turns news articles into listenable audio."
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.16.0",
     "edge-tts>=7.4.2",
     "fastapi>=0.165.0",
     "httpx>=0.29.0",

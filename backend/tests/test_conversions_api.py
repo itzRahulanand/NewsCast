@@ -4,11 +4,13 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
 from app.api import deps
+from app.config import get_settings
 from app.errors import AppError
 from app.main import app
-from app.services import tts
+from app.services import summarizer, tts
 from app.services.fetcher import FetchedPage
 from app.services.storage import LocalStorage
 
@@ -145,4 +147,40 @@ def test_voices_and_features(client: TestClient) -> None:
         "ta-IN",
         "ml-IN",
     }
+
+
+def test_quick_listen_is_off_without_a_key(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", None)
     assert client.get("/api/v1/features").json() == {"quick_listen": False, "accounts": False}
+    response = client.post("/api/v1/conversions", json={"url": ARTICLE_URL, "mode": "summary"})
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "quick_listen_off"
+
+
+def test_summary_mode_reads_the_summary_and_caches_separately(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", SecretStr("test"))
+    languages: list[str] = []
+
+    async def fake_summarize(article, voice) -> str:
+        languages.append(voice.language)
+        return "Tidal turbines are coming to the harbour. Work starts in May."
+
+    monkeypatch.setattr(summarizer, "summarize", fake_summarize)
+    assert client.get("/api/v1/features").json()["quick_listen"] is True
+
+    summary = convert(client, mode="summary", voice="ta-IN-PallaviNeural")
+    _, article = summary[0]
+    assert article["mode"] == "summary"
+    assert article["sentences"] == [
+        "Tidal turbines are coming to the harbour.",
+        "Work starts in May.",
+    ]
+    assert languages == ["Tamil"]
+
+    full = convert(client, voice="ta-IN-PallaviNeural")
+    assert full[0][1]["mode"] == "full"
+    assert full[0][1]["id"] != article["id"]

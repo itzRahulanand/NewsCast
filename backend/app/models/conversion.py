@@ -1,14 +1,18 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
 from app.models.article import ArticleMeta
 from app.services.voices import DEFAULT_VOICE, VOICE_IDS
 
+Mode = Literal["full", "summary"]
+
 
 class ConversionRequest(BaseModel):
     url: str = Field(min_length=1, max_length=2048)
     voice: str = DEFAULT_VOICE
+    mode: Mode = "full"
 
     @field_validator("voice")
     @classmethod
@@ -30,6 +34,7 @@ class ChunkInfo(BaseModel):
 class Conversion(BaseModel):
     id: str
     voice: str
+    mode: Mode = "full"
     article: ArticleMeta
     sentences: list[str]
     paragraph_starts: list[int] = []

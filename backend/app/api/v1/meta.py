@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 
+from app.config import get_settings
 from app.services.voices import DEFAULT_VOICE, VOICES, Voice
 
 router = APIRouter(tags=["meta"])
@@ -17,4 +18,4 @@ async def voices() -> dict[str, str | list[Voice]]:
 
 @router.get("/features")
 async def features() -> dict[str, bool]:
-    return {"quick_listen": False, "accounts": False}
+    return {"quick_listen": get_settings().anthropic_api_key is not None, "accounts": False}

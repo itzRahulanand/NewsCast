@@ -19,13 +19,14 @@ from app.config import get_settings
 from app.errors import AppError
 from app.models.article import ArticleMeta
 from app.models.conversion import ChunkInfo, Conversion, ConversionRequest
-from app.services import cache, tts
+from app.services import cache, summarizer, tts
 from app.services.chunker import group_into_chunks, paragraph_starts, split_sentences
 from app.services.extractor import extract_article
 from app.services.fetcher import fetch_html
 from app.services.google_news import resolve_google_news
 from app.services.storage import LocalStorage
 from app.services.url_guard import assert_public_url
+from app.services.voices import VOICES
 
 API_PREFIX = "/api/v1"
 
@@ -41,14 +42,16 @@ class Prepared:
 async def prepare(
     request: ConversionRequest, client: httpx.AsyncClient, storage: LocalStorage
 ) -> Prepared:
+    if request.mode == "summary" and not get_settings().anthropic_api_key:
+        raise AppError("quick_listen_off", "Quick listen isn't available on this server.", 400)
     url = await assert_public_url(request.url)
-    keys = [cache.cache_key(url, request.voice)]
+    keys = [cache.cache_key(url, request.voice, request.mode)]
     if cached := await cache.find_cached(storage, keys):
         return Prepared(cached, [], keys, cached=True)
 
     url = await resolve_google_news(url, client)
     page = await fetch_html(url, client)
-    final_key = cache.cache_key(page.url, request.voice)
+    final_key = cache.cache_key(page.url, request.voice, request.mode)
     if final_key not in keys:
         keys.append(final_key)
         if cached := await cache.find_cached(storage, [final_key]):
@@ -56,11 +59,15 @@ async def prepare(
             return Prepared(cached, [], keys, cached=True)
 
     article = extract_article(page.html, page.url)
+    if request.mode == "summary":
+        voice = next(v for v in VOICES if v.id == request.voice)
+        article.text = await summarizer.summarize(article, voice)
     sentences = split_sentences(article.text)
     conversion_id = uuid.uuid4().hex
     conversion = Conversion(
         id=conversion_id,
         voice=request.voice,
+        mode=request.mode,
         article=ArticleMeta.model_validate(article.model_dump(exclude={"text"})),
         sentences=sentences,
         paragraph_starts=paragraph_starts(article.text),
@@ -78,6 +85,7 @@ def article_payload(conversion: Conversion, total_chunks: int) -> dict:
     return {
         "id": conversion.id,
         "voice": conversion.voice,
+        "mode": conversion.mode,
         "article": conversion.article.model_dump(),
         "sentences": conversion.sentences,
         "paragraph_starts": conversion.paragraph_starts,

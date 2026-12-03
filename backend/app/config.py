@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,6 +19,10 @@ class Settings(BaseSettings):
     tts_concurrency: int = 3
     convert_rate_limit: int = 10
     convert_rate_window_s: int = 60
+
+    # Quick listen summaries are off unless a key is set.
+    anthropic_api_key: SecretStr | None = None
+    summary_model: str = "claude-haiku-5-5"
 
 
 @lru_cache

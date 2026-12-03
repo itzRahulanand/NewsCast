@@ -11,8 +11,8 @@ from app.services.storage import LocalStorage
 from app.services.url_guard import canonicalize
 
 
-def cache_key(url: str, voice: str) -> str:
-    return hashlib.sha256(f"{canonicalize(url)}|{voice}|full".encode()).hexdigest()
+def cache_key(url: str, voice: str, mode: str = "full") -> str:
+    return hashlib.sha256(f"{canonicalize(url)}|{voice}|{mode}".encode()).hexdigest()
 
 
 def meta_path(conversion_id: str) -> str:
