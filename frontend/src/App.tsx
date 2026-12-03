@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import styles from './App.module.css'
 import { ErrorNotice } from './components/ErrorNotice'
 import { HowItWorks } from './components/HowItWorks'
+import { NewsprintBackground } from './components/NewsprintBackground'
 import { ThemeToggle } from './components/ThemeToggle'
 import { CurrentArticle } from './features/convert/CurrentArticle'
 import { ListenOptions } from './features/convert/ListenOptions'
@@ -70,6 +71,7 @@ export default function App() {
 
   return (
     <div className={styles.app} data-has-player={current?.article ? '' : undefined}>
+      <NewsprintBackground />
       <header className={styles.masthead}>
         <div className={styles.nameplateRow}>
           <p className={styles.ear}>{TODAY}</p>

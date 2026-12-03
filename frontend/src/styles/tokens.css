@@ -35,7 +35,7 @@
 
   /* Layout */
   --content-width: 44rem;
-  --page-width: 72rem;
+  --page-width: 64rem;
   --player-height: 72px;
 
   /* Light palette */
@@ -50,6 +50,8 @@
   --color-danger: #a3311f;
   --color-skeleton: #e7e3da;
   --color-focus: #1e5b4a;
+  --color-newsprint: rgb(27 26 23 / 0.2);
+  --color-desk: #e8e3d7;
   color-scheme: light;
 }
 
@@ -65,6 +67,8 @@
   --color-danger: #f08a75;
   --color-skeleton: #2c2c29;
   --color-focus: #7cc4a8;
+  --color-newsprint: rgb(236 233 226 / 0.1);
+  --color-desk: #121211;
   color-scheme: dark;
 }
 

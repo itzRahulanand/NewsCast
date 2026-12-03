@@ -1,4 +1,6 @@
 .app {
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
 }
 
@@ -7,6 +9,11 @@
 }
 
 /* --- Masthead: ears either side of a blackletter nameplate, then the folio line ---- */
+
+.masthead,
+.front {
+  background: var(--color-bg);
+}
 
 .masthead {
   max-width: var(--page-width);
@@ -124,6 +131,23 @@
 
   .headline {
     font-size: 3.25rem;
+  }
+}
+
+/* On wide screens the page becomes a sheet lying on more newsprint. */
+@media (min-width: 68rem) {
+  .masthead {
+    margin-top: var(--space-8);
+    padding: var(--space-2) var(--space-8) 0;
+    box-shadow: 0 0 0 1px var(--color-border);
+  }
+
+  .front {
+    margin-bottom: var(--space-8);
+    padding-right: var(--space-8);
+    padding-left: var(--space-8);
+    box-shadow: 0 0 0 1px var(--color-border);
+    clip-path: inset(0 -1px -1px);
   }
 }
 

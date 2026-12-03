@@ -1,0 +1,36 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--color-desk);
+  color: var(--color-newsprint);
+  pointer-events: none;
+  user-select: none;
+}
+
+.columns {
+  width: calc(100% + 2rem);
+  margin: -0.5rem -1rem;
+  column-width: 13rem;
+  column-gap: 1.25rem;
+  column-rule: 1px solid currentColor;
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.brief {
+  margin-bottom: 0.75rem;
+  break-inside: avoid;
+}
+
+.headline {
+  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+}
