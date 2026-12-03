@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import styles from './App.module.css'
 import { ErrorNotice } from './components/ErrorNotice'
+import { NewsprintBackdrop } from './components/NewsprintBackdrop'
 import { ThemeToggle } from './components/ThemeToggle'
 import { CurrentArticle } from './features/convert/CurrentArticle'
 import { ListenOptions } from './features/convert/ListenOptions'
@@ -17,6 +18,13 @@ import { QueueList } from './features/queue/QueueList'
 import { useQueue } from './features/queue/useQueue'
 import { usePlayer, usePlayerShortcuts, usePlayerState } from './features/player/context'
 import { ApiError, getConversion } from './lib/api'
+
+const TODAY = new Intl.DateTimeFormat(undefined, {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date())
 
 export default function App() {
   const player = usePlayer()
@@ -62,9 +70,15 @@ export default function App() {
 
   return (
     <div className={styles.app} data-has-player={current?.article ? '' : undefined}>
-      <header className={styles.header}>
-        <p className={styles.wordmark}>NewsCast</p>
-        <ThemeToggle />
+      <NewsprintBackdrop />
+      <header className={styles.masthead}>
+        <div className={styles.mastheadRow}>
+          <p className={styles.dateline}>{TODAY}</p>
+          <p className={styles.wordmark}>NewsCast</p>
+          <div className={styles.mastheadEnd}>
+            <ThemeToggle />
+          </div>
+        </div>
       </header>
 
       <main className={styles.main}>

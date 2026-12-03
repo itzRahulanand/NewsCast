@@ -48,6 +48,7 @@
   --color-danger: #a3311f;
   --color-skeleton: #e7e3da;
   --color-focus: #1e5b4a;
+  --color-newsprint: rgb(27 26 23 / 0.075);
   color-scheme: light;
 }
 
@@ -63,6 +64,7 @@
   --color-danger: #f08a75;
   --color-skeleton: #2c2c29;
   --color-focus: #7cc4a8;
+  --color-newsprint: rgb(236 233 226 / 0.06);
   color-scheme: dark;
 }
 
