@@ -64,7 +64,7 @@ export function QueueList({ items, onPlay, onRemove, onMove }: Props) {
   }
 
   return (
-    <section aria-labelledby="queue-heading" className={styles.section}>
+    <section id="up-next" aria-labelledby="queue-heading" className={styles.section}>
       <h2 id="queue-heading" className={styles.heading}>
         Up next <span className={styles.count}>{items.length}</span>
       </h2>
@@ -94,6 +94,9 @@ export function QueueList({ items, onPlay, onRemove, onMove }: Props) {
               <GripVertical aria-hidden size={18} strokeWidth={1.75} />
             </button>
             <button type="button" className={styles.main} onClick={() => onPlay(item)}>
+              <span className={styles.number} aria-hidden>
+                {index + 1}
+              </span>
               <span className={item.title ? styles.title : styles.pending}>{queueLabel(item)}</span>
               <span className={styles.meta}>
                 {item.source && <span>{item.source}</span>}

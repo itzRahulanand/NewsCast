@@ -1,47 +1,64 @@
 .form {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* One bar holding the link and the main action, like a search field. */
+.field {
+  display: flex;
+  flex: 1 1 22rem;
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-1);
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.field:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.field[data-invalid] {
+  border-color: var(--color-danger);
+}
+
+.fieldIcon {
+  flex: none;
+  margin: 0 var(--space-2) 0 var(--space-3);
+  color: var(--color-text-muted);
 }
 
 .input {
-  flex: 1 1 16rem;
+  flex: 1;
   min-width: 0;
-  height: 52px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
   font-size: var(--text-md);
-  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.input:focus-visible {
+  outline: none;
 }
 
 .input::placeholder {
   color: var(--color-text-muted);
 }
 
-.input:hover {
-  border-color: var(--color-text-muted);
-}
-
-.input:focus-visible {
-  outline-offset: 0;
-  border-color: var(--color-focus);
-}
-
-.input[aria-invalid] {
-  border-color: var(--color-danger);
-}
-
 .submit {
   flex: none;
+  height: 48px;
   min-width: 104px;
-  height: 52px;
   padding: 0 var(--space-6);
   border: 0;
   border-radius: var(--radius);
@@ -51,24 +68,30 @@
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-.secondary {
-  flex: none;
-  height: 52px;
-  padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: transparent;
-  font-weight: 600;
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.secondary:hover {
-  border-color: var(--color-text-muted);
+.submit:hover {
+  opacity: 0.88;
 }
 
 .submit:disabled {
   opacity: 0.6;
   cursor: progress;
+}
+
+/* Secondary action reads as a link next to the bar. */
+.secondary {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.secondary:hover {
+  color: var(--color-accent);
 }
 
 .error {

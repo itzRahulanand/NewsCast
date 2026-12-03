@@ -1,13 +1,14 @@
 .section {
   display: grid;
   gap: var(--space-1);
+  scroll-margin-top: var(--space-8);
 }
 
 .heading {
   padding-top: var(--space-2);
-  border-top: 3px solid var(--color-text);
+  border-top: 2px solid var(--color-text);
   font-family: var(--font-serif);
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: 700;
   line-height: var(--leading-tight);
 }
@@ -44,8 +45,8 @@
 
 .thumb {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 42px;
   border-radius: var(--radius);
   object-fit: cover;
   background: var(--color-skeleton);
@@ -63,9 +64,9 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  font-weight: 600;
-  line-height: var(--leading-tight);
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.25;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -74,22 +75,11 @@
 
 .meta {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  white-space: nowrap;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-}
-
-.playHint {
-  flex: none;
-  margin-left: auto;
-  color: var(--color-text-muted);
-  opacity: 0;
-  transition: opacity var(--duration-fast) var(--ease-out);
-}
-
-.main:hover .playHint,
-.main:focus-visible .playHint {
-  opacity: 1;
 }
 
 .main:hover .title {

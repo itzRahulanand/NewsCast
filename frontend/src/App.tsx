@@ -74,21 +74,24 @@ export default function App() {
       <NewsprintBackground />
       <header className={styles.masthead}>
         <div className={styles.nameplateRow}>
-          <p className={styles.ear}>{TODAY}</p>
+          <p className={styles.dateline}>{TODAY}</p>
           <p className={styles.nameplate}>NewsCast</p>
-          <div className={`${styles.ear} ${styles.earEnd}`}>
+          <div className={styles.mastheadEnd}>
             <ThemeToggle />
           </div>
         </div>
-        <div className={styles.folio}>
-          <span>The listening edition</span>
-          <span>Read aloud in English, Hindi, Tamil and Malayalam</span>
-        </div>
+        <nav className={styles.sections} aria-label="Sections">
+          <a href="#listen">Listen</a>
+          {queue.items.length > 0 && <a href="#up-next">Up next ({queue.items.length})</a>}
+          <a href="#library">Recently converted</a>
+          <a href="#how">How it works</a>
+        </nav>
       </header>
 
       <main className={styles.front}>
         <div className={styles.lead}>
-          <section className={styles.intro} aria-labelledby="intro-heading">
+          <section id="listen" className={styles.intro} aria-labelledby="intro-heading">
+            <p className={styles.kicker}>Listen to the news</p>
             <h1 id="intro-heading" className={styles.headline}>
               Paste a news link. Listen in a minute.
             </h1>

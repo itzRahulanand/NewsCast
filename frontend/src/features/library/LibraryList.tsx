@@ -1,4 +1,4 @@
-import { Play, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { IconButton } from '../../components/IconButton'
 import { formatListenTime } from '../../lib/format'
 import type { LibraryItem } from './library'
@@ -13,7 +13,7 @@ interface Props {
 
 export function LibraryList({ items, activeId, onPlay, onRemove }: Props) {
   return (
-    <section aria-labelledby="library-heading" className={styles.section}>
+    <section id="library" aria-labelledby="library-heading" className={styles.section}>
       <h2 id="library-heading" className={styles.heading}>
         Recently converted
       </h2>
@@ -49,7 +49,6 @@ export function LibraryList({ items, activeId, onPlay, onRemove }: Props) {
                     {item.mode === 'summary' && <span>Quick listen</span>}
                   </span>
                 </span>
-                <Play aria-hidden size={18} strokeWidth={1.75} className={styles.playHint} />
               </button>
               <IconButton
                 icon={X}
