@@ -1,0 +1,36 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.plain:hover:not(:disabled) {
+  background: var(--color-skeleton);
+}
+
+.accent {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.accent:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.lg {
+  width: 64px;
+  height: 64px;
+}
