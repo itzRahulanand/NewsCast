@@ -1,0 +1,37 @@
+.transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.speed {
+  min-width: var(--tap);
+  height: var(--tap);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed:hover {
+  border-color: var(--color-text-muted);
+}
+
+.spinning svg {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning svg {
+    animation: none;
+  }
+}

@@ -1,0 +1,86 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 64rem;
+  height: calc(var(--player-height) - 3px);
+  margin: 0 auto;
+  padding: 0 var(--space-3) 0 var(--space-4);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  background: var(--color-skeleton);
+}
+
+.thumbEmpty {
+  background: var(--color-accent-tint);
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.title,
+.source {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.source {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.narrowOnly {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .wideOnly {
+    display: none;
+  }
+
+  .narrowOnly {
+    display: block;
+  }
+}
